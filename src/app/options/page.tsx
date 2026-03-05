@@ -11,11 +11,12 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import Stepper from "@/components/workflow/Stepper";
 import { usePrintJob } from "@/contexts/PrintJobContext";
-import { COST_PER_COPY_BW, COST_PER_COPY_COLOR, MAX_COPIES } from "@/lib/constants";
 
 export default function OptionsPage() {
   const router = useRouter();
-  const { currentJob, setJobOptions } = usePrintJob();
+  const { currentJob, setJobOptions, settings } = usePrintJob();
+  const { costPerCopyBw, costPerCopyColor, maxCopies } = settings;
+
   const [copies, setCopies] = useState(1);
   const [isColor, setIsColor] = useState(false);
 
@@ -26,9 +27,9 @@ export default function OptionsPage() {
   }, [currentJob, router]);
   
   const cost = useMemo(() => {
-    const costPerCopy = isColor ? COST_PER_COPY_COLOR : COST_PER_COPY_BW;
+    const costPerCopy = isColor ? costPerCopyColor : costPerCopyBw;
     return copies * costPerCopy;
-  }, [copies, isColor]);
+  }, [copies, isColor, costPerCopyBw, costPerCopyColor]);
 
   const handleProceed = () => {
     setJobOptions({ copies, isColor, cost });
@@ -69,7 +70,7 @@ export default function OptionsPage() {
                 <Slider
                   id="copies"
                   min={1}
-                  max={MAX_COPIES}
+                  max={maxCopies}
                   step={1}
                   value={[copies]}
                   onValueChange={(value) => setCopies(value[0])}
@@ -92,12 +93,12 @@ export default function OptionsPage() {
                 <Label htmlFor="bw" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
                   <RadioGroupItem value="bw" id="bw" className="sr-only" />
                   <p className="font-bold text-lg">Black & White</p>
-                  <p className="text-sm text-muted-foreground">${COST_PER_COPY_BW.toFixed(2)} per copy</p>
+                  <p className="text-sm text-muted-foreground">${costPerCopyBw.toFixed(2)} per copy</p>
                 </Label>
                 <Label htmlFor="color" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
                   <RadioGroupItem value="color" id="color" className="sr-only" />
                   <p className="font-bold text-lg">Color</p>
-                   <p className="text-sm text-muted-foreground">${COST_PER_COPY_COLOR.toFixed(2)} per copy</p>
+                   <p className="text-sm text-muted-foreground">${costPerCopyColor.toFixed(2)} per copy</p>
                 </Label>
               </RadioGroup>
             </div>
