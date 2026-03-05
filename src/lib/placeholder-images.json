@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "qrCode",
+      "description": "A sample QR code for payment.",
+      "imageUrl": "https://picsum.photos/seed/qr1/256/256",
+      "imageHint": "qr code"
+    }
+  ]
 }
